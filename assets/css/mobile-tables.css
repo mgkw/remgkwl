@@ -1,0 +1,277 @@
+/* تحسينات الجداول للأجهزة المحمولة */
+.table-mobile-wrapper {
+    position: relative;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    background: var(--bg-card);
+}
+
+.table-mobile-wrapper::before {
+    content: "← اسحب لعرض المزيد";
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: linear-gradient(45deg, #007bff, #0056b3);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 500;
+    z-index: 10;
+    animation: fadeInOut 4s ease-in-out;
+    box-shadow: 0 2px 8px rgba(0,123,255,0.3);
+}
+
+@keyframes fadeInOut {
+    0%, 100% { opacity: 0; }
+    20%, 80% { opacity: 1; }
+}
+
+.table-mobile-wrapper .table {
+    margin: 0;
+    min-width: 600px; /* حد أدنى للعرض */
+    white-space: nowrap;
+}
+
+.table-mobile-wrapper .table th,
+.table-mobile-wrapper .table td {
+    padding: 8px 12px;
+    font-size: 14px;
+}
+
+/* مؤشر التمرير المخصص */
+.table-mobile-wrapper::-webkit-scrollbar {
+    height: 8px;
+}
+
+.table-mobile-wrapper::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+.table-mobile-wrapper::-webkit-scrollbar-thumb {
+    background: #007bff;
+    border-radius: 4px;
+}
+
+.table-mobile-wrapper::-webkit-scrollbar-thumb:hover {
+    background: #0056b3;
+}
+
+/* تحسينات خاصة للموبايل */
+@media (max-width: 768px) {
+    .table-mobile-wrapper::before {
+        display: block;
+    }
+    
+    .table-mobile-wrapper .table {
+        font-size: 13px;
+    }
+    
+    .table-mobile-wrapper .table th,
+    .table-mobile-wrapper .table td {
+        padding: 6px 10px;
+        min-width: 100px;
+        text-align: center; /* محاذاة وسط للنصوص العربية */
+    }
+    
+    /* تحسين النصوص العربية */
+    .table-mobile-wrapper .table th {
+        font-weight: 600;
+        background-color: var(--bg-hover) !important;
+        color: var(--text-dark);
+        border-bottom: 2px solid var(--border-light);
+    }
+    
+    /* أزرار الإجراءات مدمجة */
+    .table-mobile-wrapper .btn-sm {
+        padding: 4px 8px;
+        font-size: 12px;
+        margin: 1px;
+        border-radius: 6px;
+    }
+    
+    /* تحسين النصوص الطويلة */
+    .table-mobile-wrapper .text-truncate {
+        max-width: 150px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        direction: rtl; /* اتجاه النص للعربية */
+    }
+    
+    /* تحسين الأرقام والمبالغ */
+    .table-mobile-wrapper .text-success,
+    .table-mobile-wrapper .text-danger,
+    .table-mobile-wrapper .text-info {
+        font-weight: 600;
+        font-family: 'Arial', sans-serif; /* خط أفضل للأرقام */
+    }
+}
+
+@media (max-width: 480px) {
+    .table-mobile-wrapper .table th,
+    .table-mobile-wrapper .table td {
+        padding: 4px 8px;
+        font-size: 12px;
+        min-width: 80px;
+    }
+    
+    .table-mobile-wrapper .text-truncate {
+        max-width: 120px;
+    }
+}
+
+/* للأجهزة الأكبر - إخفاء المؤشر */
+@media (min-width: 769px) {
+    .table-mobile-wrapper::before {
+        display: none;
+    }
+    
+    .table-mobile-wrapper {
+        overflow-x: visible;
+    }
+    
+    .table-mobile-wrapper .table {
+        min-width: auto;
+    }
+}
+
+/* مؤثرات التفاعل */
+.table-mobile-wrapper .table tbody tr:hover {
+    background-color: var(--bg-hover);
+    transform: translateY(-1px);
+    transition: all 0.2s ease;
+}
+
+/* تحسين الكروت للموبايل */
+.mobile-card-view {
+    display: none;
+}
+
+@media (max-width: 576px) {
+    .table-mobile-wrapper {
+        display: none;
+    }
+    
+    .mobile-card-view {
+        display: block;
+    }
+    
+    .mobile-card {
+        background: var(--bg-card);
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        margin-bottom: 16px;
+        padding: 16px;
+        border-right: 4px solid var(--primary-blue);
+        transition: all 0.3s ease;
+        position: relative;
+    }
+    
+    .mobile-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    }
+    
+    .mobile-card-header {
+        font-weight: bold;
+        color: #007bff;
+        margin-bottom: 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #e9ecef;
+        padding-bottom: 8px;
+    }
+    
+    .mobile-card-header .card-title {
+        font-size: 16px;
+        margin: 0;
+    }
+    
+    .mobile-card-header .card-number {
+        background: #007bff;
+        color: white;
+        padding: 2px 8px;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 500;
+    }
+    
+    .mobile-card-body {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+    
+    .mobile-card-body .row {
+        margin-bottom: 8px;
+        align-items: center;
+    }
+    
+    .mobile-card-body .row:last-child {
+        margin-bottom: 0;
+    }
+    
+    .mobile-card-body .field-label {
+        color: #6c757d;
+        font-weight: 500;
+        font-size: 13px;
+    }
+    
+    .mobile-card-body .field-value {
+        color: #212529;
+        font-weight: 600;
+    }
+    
+    .mobile-card-actions {
+        margin-top: 16px;
+        text-align: center;
+        border-top: 1px solid #e9ecef;
+        padding-top: 12px;
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .mobile-card-actions .btn {
+        flex: 1;
+        min-width: auto;
+        font-size: 13px;
+        padding: 8px 12px;
+        border-radius: 8px;
+    }
+}
+
+/* مؤشر التحميل للجداول */
+.table-loading {
+    position: relative;
+}
+
+.table-loading::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255,255,255,0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+
+.table-loading::before {
+    content: "جاري التحميل...";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 101;
+    color: #007bff;
+    font-weight: bold;
+}

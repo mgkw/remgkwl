@@ -1,0 +1,105 @@
+# MOT DIRECT - Git Ignore File
+
+# Environment files
+.env
+.env.local
+.env.production
+.env.staging
+*.env
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Log files
+*.log
+logs/
+error.log
+access.log
+
+# Cache files
+cache/
+tmp/
+temp/
+
+# Backup files
+*.bak
+*.backup
+*.old
+*.orig
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Node modules (if using any frontend build tools)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Python files (if using Python scripts)
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Composer files
+vendor/
+composer.lock
+
+# Upload directories
+uploads/
+files/
+images/
+
+# Configuration files with sensitive data
+config/database.php
+config/local.php
+
+# Temporary files
+*.tmp
+*.temp
+
+# Archive files
+*.zip
+*.tar
+*.tar.gz
+*.rar
+
+# CSV and JSON exports (if they contain sensitive data)
+*.csv
+*.json
+!package.json
+!composer.json
+
+# Documentation files (optional - remove if you want to include them)
+*.md
+!README.md
+
+# Test files
+test/
+tests/
+*_test.php
+*_test.py
+
+# Development files
+dev/
+development/
+debug.php
+test_*.php

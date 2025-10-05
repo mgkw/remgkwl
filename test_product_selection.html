@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار اختيار المنتج</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .result {
+            background: #f8f9fa;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+            border-left: 4px solid #007bff;
+        }
+        .success {
+            border-left-color: #28a745;
+            background: #d4edda;
+        }
+        .error {
+            border-left-color: #dc3545;
+            background: #f8d7da;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .form-group {
+            margin: 15px 0;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>اختبار اختيار المنتج</h1>
+        
+        <div class="test-section">
+            <h3>اختبار اختيار المنتج من القائمة</h3>
+            <div class="form-group">
+                <label for="productName">اسم المنتج:</label>
+                <input type="text" id="productName" placeholder="ابحث عن منتج أو اختر من القائمة" list="productSuggestions" />
+                <datalist id="productSuggestions"></datalist>
+            </div>
+            <div class="form-group">
+                <label for="productPrice">سعر المنتج:</label>
+                <input type="text" id="productPrice" placeholder="سيتم ملء السعر تلقائياً" readonly />
+            </div>
+            <div class="form-group">
+                <label for="productQuantity">الكمية:</label>
+                <input type="number" id="productQuantity" placeholder="أدخل الكمية" />
+            </div>
+            <button onclick="testProductSelection()">اختبار الاختيار</button>
+            <div id="testResults"></div>
+        </div>
+        
+        <div class="test-section">
+            <h3>نتائج الاختبار</h3>
+            <div id="results"></div>
+        </div>
+    </div>
+
+    <script>
+        // محاكاة البيانات
+        const testProducts = [
+            { id: 1, name: 'تجريبي', price: 1000, display_name: 'تجريبي (1000 د.ع)' },
+            { id: 2, name: 'تجريبي', price: 1200, display_name: 'تجريبي (1200 د.ع)' },
+            { id: 3, name: 'منتج آخر', price: 500, display_name: 'منتج آخر (500 د.ع)' }
+        ];
+        
+        // تهيئة الاقتراحات
+        function initializeSuggestions() {
+            const datalist = document.getElementById('productSuggestions');
+            datalist.innerHTML = '';
+            
+            testProducts.forEach(product => {
+                const option = document.createElement('option');
+                option.value = product.display_name;
+                option.dataset.productName = product.name;
+                option.dataset.productId = product.id;
+                option.dataset.productPrice = product.price;
+                datalist.appendChild(option);
+            });
+        }
+        
+        // دالة محاكاة autoFillProductPrice
+        function autoFillProductPrice(productName) {
+            console.log('autoFillProductPrice تم استدعاؤها مع:', productName);
+            
+            // البحث عن المنتج المطابق - إذا كان الاسم يحتوي على السعر، استخرجه
+            let searchName = productName;
+            let extractedPrice = null;
+            
+            // إذا كان الاسم يحتوي على السعر بين قوسين، استخرجه
+            const priceMatch = productName.match(/\((\d+(?:\.\d+)?)\s*د\.ع\)/);
+            if (priceMatch) {
+                extractedPrice = parseFloat(priceMatch[1]);
+                searchName = productName.replace(/\s*\(\d+(?:\.\d+)?\s*د\.ع\)/, '').trim();
+            }
+            
+            // البحث عن المنتج المطابق
+            const product = testProducts.find(p => p.name === searchName);
+            
+            if (product) {
+                console.log('🔍 المنتج الموجود:', product);
+                
+                const priceInput = document.getElementById('productPrice');
+                
+                // استخدام السعر المستخرج أو البحث عن السعر في البيانات
+                const productPrice = extractedPrice || product.price;
+                
+                if (productPrice && productPrice > 0) {
+                    // ملء السعر فوراً من البيانات المحملة
+                    priceInput.value = productPrice;
+                    
+                    // تحديث حقل اسم المنتج ليعرض الاسم الأصلي بدون السعر
+                    const productNameInput = document.getElementById('productName');
+                    if (productNameInput && searchName !== productName) {
+                        productNameInput.value = searchName;
+                    }
+                    
+                    // رسالة تشخيصية لإظهار مصدر السعر
+                    console.log(`💰 تم ملء السعر لـ "${searchName}": ${productPrice}`);
+                    
+                    // تأثير بصري فوري (أخضر للنجاح)
+                    priceInput.style.backgroundColor = '#d4edda';
+                    priceInput.style.borderColor = '#28a745';
+                    priceInput.style.color = '#155724';
+                    priceInput.style.transition = 'all 0.3s ease';
+                    
+                    // إزالة التأثير بعد ثانية واحدة
+                    setTimeout(() => {
+                        priceInput.style.backgroundColor = '#f8f9fa';
+                        priceInput.style.borderColor = '#ced4da';
+                        priceInput.style.color = '#6c757d';
+                        priceInput.style.transition = '';
+                    }, 1000);
+                    
+                    return true; // نجح الاختبار
+                } else {
+                    console.log(`⚠️ المنتج "${productName}" موجود لكن بدون سعر`);
+                    return false;
+                }
+            } else {
+                console.log(`❌ المنتج "${productName}" غير موجود في البيانات المحملة`);
+                return false;
+            }
+        }
+        
+        // دالة اختبار اختيار المنتج
+        function testProductSelection() {
+            const productName = document.getElementById('productName').value;
+            const productPrice = document.getElementById('productPrice').value;
+            const resultsDiv = document.getElementById('results');
+            
+            if (!productName) {
+                resultsDiv.innerHTML = '<div class="result error">يرجى اختيار منتج أولاً</div>';
+                return;
+            }
+            
+            // اختبار autoFillProductPrice
+            const success = autoFillProductPrice(productName);
+            
+            const timestamp = new Date().toLocaleTimeString();
+            let resultClass = success ? 'success' : 'error';
+            let resultText = success ? 
+                `✅ نجح الاختبار - تم ملء السعر تلقائياً` : 
+                `❌ فشل الاختبار - لم يتم ملء السعر`;
+            
+            const resultDiv = document.createElement('div');
+            resultDiv.className = `result ${resultClass}`;
+            resultDiv.innerHTML = `
+                <strong>اختبار اختيار المنتج</strong> - ${timestamp}<br>
+                المنتج المختار: <strong>${productName}</strong><br>
+                السعر المعروض: <strong>${productPrice}</strong><br>
+                ${resultText}
+            `;
+            
+            resultsDiv.appendChild(resultDiv);
+        }
+        
+        // إضافة مستمع للأحداث
+        document.getElementById('productName').addEventListener('change', function(e) {
+            const selectedProductName = e.target.value.trim();
+            if (selectedProductName) {
+                console.log('تم اختيار المنتج:', selectedProductName);
+                autoFillProductPrice(selectedProductName);
+            }
+        });
+        
+        // تهيئة الاقتراحات عند تحميل الصفحة
+        window.onload = function() {
+            initializeSuggestions();
+            console.log('تم تهيئة الاقتراحات');
+        };
+    </script>
+</body>
+</html>

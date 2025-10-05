@@ -1,0 +1,1092 @@
+
+ 
+	 
+ <!DOCTYPE html>
+<html>
+<head>
+<meta name="author" content="">
+<meta name="description" content="">
+<meta http-equiv="Content-Type"content="text/html;charset=UTF-8"/>
+<meta name="viewport"content="width=device-width, initial-scale=1.0">
+<title>الباخرة للتوصيل السريع</title>
+<link rel="stylesheet" type="text/css" href="assets/css/vendor.css">
+<link rel="stylesheet" type="text/css" href="assets/css/flat-admin.css">
+<link rel="stylesheet" type="text/css" href="DataTables/datatables.min.css">
+<link rel="stylesheet" type="text/css" href="Wickedpicker/dist/wickedpicker.min.css">
+<link rel="stylesheet" type="text/css" href="DataTables/buttons.dataTables.min.css">
+
+<!-- Theme -->
+<link rel="stylesheet" type="text/css" href="assets/css/theme/blue-sky.css">
+<link rel="stylesheet" type="text/css" href="assets/css/theme/blue.css">
+<link rel="stylesheet" type="text/css" href="assets/css/theme/red.css">
+<link rel="stylesheet" type="text/css" href="assets/css/theme/yellow.css">
+<link rel="stylesheet" type="text/css" href="assets/css/select2.min.css">
+	<script src="assets/js/jquery.min.js"></script>
+	<script src="assets/js/select2.min.js"></script>
+	<script src="assets/js/scannerdetection.js"></script>
+	<script type="text/javascript" src="DataTables/datatables.min.js"></script>
+
+ <script src="assets/ckeditor/ckeditor.js"></script>
+
+</head>
+<body>
+<div class="app app-default">
+  <aside class="app-sidebar" id="sidebar">
+    <div class="sidebar-header"> <a class="sidebar-brand" href="home.php"><img src="images/logo.png" alt="app logo" /></a>
+      <button type="button" class="sidebar-toggle"> <i class="fa fa-times"></i> </button>
+    </div>
+    <div class="sidebar-menu">
+      <ul class="sidebar-nav">
+        <li > <a href="home.php">
+          <div class="icon"> <i class="fa fa-dashboard" aria-hidden="true"></i> </div>
+          <div class="title">الرئيسية</div>
+          </a> 
+        </li>
+				
+		<li > <a href="postsearch_wasl.php">
+          <div class="icon"> <i class="fa  fa-search " aria-hidden="true"></i> </div>
+          <div class="title">البحث</div>
+          </a> 
+        </li>
+		
+		
+        <li > <a href="add_newwasl.php?add ">
+          <div class="icon"> <i class="fa fa-plus" aria-hidden="true"></i> </div>
+          <div class="title">اضافة طلب</div>
+          </a> 
+        </li>
+		
+				
+				<li > <a href="manage_statewasl0.php">
+          <div class="icon"> <i class="fa fa-print" aria-hidden="true"></i> </div>
+          <div class="title">غير مؤكد</div>
+          </a> 
+        </li>
+				
+		<li > <a href="manage_statewasl.php?Citytype=0">
+          <div class="icon"> <i class="fa fa-print" aria-hidden="true"></i> </div>
+          <div class="title">طلبات داخلية</div>
+          </a> 
+        </li>
+		
+		<li > <a href="manage_statewasl.php?Citytype=1">
+          <div class="icon"> <i class="fa fa-print" aria-hidden="true"></i> </div>
+          <div class="title">طلبات خارجية</div>
+          </a> 
+        </li>
+		
+		<li > <a href="show_waiting.php">
+          <div class="icon"> <i class="fa fa-print" aria-hidden="true"></i> </div>
+          <div class="title">قيد الانتظار</div>
+          </a> 
+        </li>
+		
+				<li > <a href="manage_archives.php">
+          <div class="icon"> <i class="fa fa-archive" aria-hidden="true"></i> </div>
+          <div class="title">الارشيف</div>
+          </a> 
+        </li>
+		
+		<li > <a href="search_late.php">
+          <div class="icon"> <i class="fa fa-archive" aria-hidden="true"></i> </div>
+          <div class="title">الطلبات المتأخرة</div>
+          </a> 
+        </li>
+		
+				
+		
+		<li > <a href="manage_deleted_wasl.php">
+          <div class="icon"> <i class="fa fa-trash" aria-hidden="true"></i> </div>
+          <div class="title">الطلبات المحذوفة</div>
+          </a> 
+        </li>
+		
+				
+				
+				<li > <a href="search_lists.php">
+          <div class="icon"> <i class="fa fa-list" aria-hidden="true"></i> </div>
+          <div class="title">القوائم</div>
+          </a> 
+        </li>
+		
+				<li > <a href="manage_afraa_failed.php">
+          <div class="icon"> <i class="fa fa-close" aria-hidden="true"></i> </div>
+          <div class="title">تعديلات الفروع</div>
+          </a> 
+        </li>
+				
+				
+		
+				
+		<div class="title" style="margin-top: 20px;width: 100%;background: #fff;height: 2px;"></div>
+		<div class="title" style="margin-top: 20px;color: #443e92;background: #fdfdfd;padding: 5px;border-radius: 6px;">كشف</div>
+		
+		<li > <a href="postsearch_kmclient.php">
+          <div class="icon"> <i class="fa  fa-search " aria-hidden="true"></i> </div>
+          <div class="title">مرتجعات عميل</div>
+          </a> 
+        </li>
+				
+				<li > <a href="postsearch_kaclient.php">
+          <div class="icon"> <i class="fa  fa-search " aria-hidden="true"></i> </div>
+          <div class="title">حساب عميل</div>
+          </a> 
+        </li>
+				
+				<li > <a href="postsearch_kamandob.php">
+          <div class="icon"> <i class="fa  fa-search " aria-hidden="true"></i> </div>
+          <div class="title">حساب مندوب</div>
+          </a> 
+        </li>
+				
+				<li class="active"> <a href="manage_kshofat.php">
+          <div class="icon"> <i class="fa  fa-archive " aria-hidden="true"></i> </div>
+          <div class="title">الكشوفات <span style="color: #f00;padding: 0 4px;border-radius: 10px;background: #fff;">1</span></div>
+          </a> 
+        </li>
+		
+				<li > <a href="postsearch_BoxMohaseb.php">
+          <div class="icon"> <i class="fa  fa-search " aria-hidden="true"></i> </div>
+          <div class="title">صندوق محاسب</div>
+          </a> 
+        </li>
+				
+		<div class="title" style="margin-top: 20px;width: 100%;background: #fff;height: 2px;"></div>
+				<div class="title" style="margin-top: 20px;color: #443e92;background: #fdfdfd;padding: 5px;border-radius: 6px;">الحسابات</div>
+		
+		<li > <a href="manage_profit.php">
+          <div class="icon"> <i class="fa  fa-money " aria-hidden="true"></i> </div>
+          <div class="title" style="font-size: 13px;">الارباح والمصروفات</div>
+          </a> 
+        </li>
+		<li > <a href="manage_matching.php">
+          <div class="icon"> <i class="fa  fa-money " aria-hidden="true"></i> </div>
+          <div class="title">المطابقة اليومية</div>
+          </a> 
+        </li>
+		<li > <a href="manage_box.php">
+          <div class="icon"> <i class="fa  fa-money " aria-hidden="true"></i> </div>
+          <div class="title">الصندوق</div>
+          </a> 
+        </li>
+		
+		<li > <a href="box_stats.php">
+          <div class="icon"> <i class="fa  fa-money " aria-hidden="true"></i> </div>
+          <div class="title">احصائيات الصندوق</div>
+          </a> 
+        </li>
+		
+				<li > <a href="client_stats.php">
+          <div class="icon"> <i class="fa  fa-money " aria-hidden="true"></i> </div>
+          <div class="title">احصائيات العملاء</div>
+          </a> 
+        </li>
+				
+				<li > <a href="mandob_stats.php">
+          <div class="icon"> <i class="fa  fa-money " aria-hidden="true"></i> </div>
+          <div class="title" style="font-size: 12px;">احصائيات المندوبين</div>
+          </a> 
+        </li>
+						
+		<li > <a href="client_statsBack.php">
+          <div class="icon"> <i class="fa  fa-money " aria-hidden="true"></i> </div>
+          <div class="title">رواجع العملاء</div>
+          </a> 
+        </li>
+				
+		<div class="title" style="margin-top: 20px;width: 100%;background: #fff;height: 2px;"></div>
+		
+		
+		<li > <a href="import_excel.php">
+          <div class="icon"> <i class="fa fa-upload" aria-hidden="true"></i> </div>
+          <div class="title">استيراد اكسل</div>
+          </a> 
+        </li>
+		
+		<li > <a href="manage_typepro.php">
+          <div class="icon"> <i class="fa fa-list" aria-hidden="true"></i> </div>
+          <div class="title">ادارة البضاعة</div>
+          </a> 
+        </li>
+		<li > <a href="send_notices.php?add">
+          <div class="icon"> <i class="fa fa-bell" aria-hidden="true"></i> </div>
+          <div class="title">الإشعارات</div>
+          </a> 
+        </li>
+						<li > <a href="manage_city.php">
+          <div class="icon"> <i class="fa fa-map" aria-hidden="true"></i> </div>
+          <div class="title">المحافظات</div>
+          </a> 
+        </li>
+		
+		<li > <a href="manage_users.php">
+          <div class="icon"> <i class="fa fa-users" aria-hidden="true"></i> </div>
+          <div class="title">المستخدمين</div>
+          </a> 
+        </li>
+		
+		<li > <a href="add_price_all.php?update">
+          <div class="icon"> <i class="fa fa-usd" aria-hidden="true"></i> </div>
+          <div class="title">تعديل الاسعار</div>
+          </a> 
+        </li>
+
+		<li > <a href="settings.php">
+          <div class="icon"> <i class="fa fa-cog" aria-hidden="true"></i> </div>
+          <div class="title">اعدادات النظام</div>
+          </a> 
+        </li>
+		
+				
+				
+		
+
+         <li> <a href="logout.php">
+          <div class="icon"> <i class="fa fa-sign-out" aria-hidden="true"></i> </div>
+          <div class="title">تسجيل خروج</div>
+          </a> 
+        </li>
+      </ul>
+    </div>
+     
+  </aside>   
+  <div class="app-container">
+    <nav class="navbar navbar-default" id="navbar">
+      <div class="container-fluid">
+        <div class="navbar-collapse collapse in">
+          <ul class="nav navbar-nav navbar-mobile">
+            <li>
+              <button type="button" class="sidebar-toggle"> <i class="fa fa-bars"></i> </button>
+            </li>
+            <li class="logo"> <a class="navbar-brand" href="#">الباخرة للتوصيل السريع</a> </li>
+            <li>
+              <button type="button" class="navbar-toggle">
+                               
+                  <img class="profile-img" src="images/profile.png">
+                                  
+              </button>
+            </li>
+          </ul>
+          <ul class="nav navbar-nav navbar-left">
+            <li class="navbar-title">الباخرة للتوصيل السريع</li>
+             
+          </ul>
+          <ul class="nav navbar-nav navbar-right">
+            <li class="dropdown profile"> <a href="profile.php" class="dropdown-toggle" data-toggle="dropdown">                
+                  <img class="profile-img" src="images/profile.png">
+                              <div class="title">Profile</div>
+              </a>
+              <div class="dropdown-menu">
+                <div class="profile-info">
+                  <h4 class="username">محمد</h4>
+                </div>
+                <ul class="action">                
+                  <li><a href="logout.php">تسجيل خروج</a></li>
+                </ul>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  <div class="row">
+      <div class="col-xs-12">
+	  
+	  
+	  
+	  
+	  
+	  
+	  
+	  
+	  
+	  
+        <div class="card mrg_bottom" >
+          <div class="page_title_block">
+            <div class="col">
+              <div class="page_title">كشف حساب مندوب</div>
+            </div>
+			
+			
+				<div class="col-md-7 col-xs-12">              
+                  <div class="search_list">
+<div style=" margin-right: 50px;">
+  <div style=" color: #443e92;">المبلغ الكلي : 311,000</div>
+  <div style=" color: #443e92;">اجرة التوصيل : 18,000</div>
+  <div style=" color: #443e92;">المبلغ الصافي : 293,000</div>
+  <div style=" color: #443e92;">عدد الوصولات : 9</div>
+  <div style="margin-bottom: 20px;"></div>
+      <div style="margin-bottom: 20px;"></div>
+  <div style=" color: #443e92;">المبلغ في الصندوق : 0</div>
+    <div style=" color: #443e92;">المبلغ الصافي + المبلغ في الصندوق : 293,000</div>
+    </div>
+										<div class="add_btn_primary"> <a href="print_kshofat2after.php?kshofat_id=12413&user_id=450">طباعة</a> </div>
+									  </div>  
+            </div>
+			
+			
+          </div>
+          <div class="clearfix"></div>
+          <div class="row mrg-top">
+            <div class="col-md-12">
+               
+              <div class="col-md-12 col-sm-12">
+                	
+              </div>
+            </div>
+          </div>
+          <div class="col-md-12 mrg-top">
+            <table id="datatable1" class="display table table-striped table-bordered table-hover">
+              <thead>
+                <tr>
+                  <th   >الاجراءات</th>
+				  <th>#</th>
+				  <th >رقم الوصل</th>
+				  <th >اسم العميل</th>
+				  <th >اسم المندوب</th>
+				  <th >المحافظة</th>
+                  <th >المنطقة</th>
+				  <th >هاتف الزبون</th>	
+				  <th >المبلغ الكلي</th>						 					 
+                  <th >اجرة التوصيل</th>						 					 
+                  <th >المبلغ الصافي</th>	
+				  <th >اسم الزبون</th>
+                  <th >رقم الطلب</th>
+                  <th >هاتف العميل</th>		
+                  <th >الحالة</th>
+				  <th >نوع الحالة</th>
+				  <th >تنزيل</th>
+                  <th >نوع البضاعة</th>						 
+                  <th >عدد القطع</th>					  			 					 
+                  <th >الملاحظات</th>						 
+                  <th >تاريخ الاضافة</th>
+				  					 					 
+                  <th >تاريخ الطباعة</th>						 					 
+                  <th >بواسطة</th>						 						 
+                  <th >اخر تعديل</th>						 						 
+                  <th >تاريخ اخر تعديل</th>
+				  						 						 
+
+                  
+                </tr>
+              </thead>
+              <tbody>
+              	                <tr style="background-color:  #030322;white-space: pre;" id="267083">
+                   
+				<td><div class="dropdown">
+  <button class="btn btn-primary dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+    الإجراءات
+  </button>
+  <div class="dropdown-menu" aria-labelledby="dropdownMenuButton" style="text-align: right;padding: 5px 11px;">
+  <a target="_blank" href="show_wasl.php?wasl_id=267083" class="btn btn-primary">عرض</a>
+  
+        <a target="_blank" href="add_newwasl.php?wasl_id=267083" class="btn btn-primary">تعديل</a>
+
+	                    										<a target="_blank"  class="btn btn-default removeKashfMandob">ارجاع حساب المندوب</a>
+															<a target="_blank"  class="btn btn-default removeRoww">حذف</a>
+	 </div>
+</div></td>
+				<td style="color: #fff;">1</td>
+				<td style="color: #fff;">102453</td>
+				<td style="color: #fff;">سبونجي</td>
+				<td style="color: #fff;">علي اسعد</td>
+				<td style="color: #fff;">كربلاء</td>
+				<td style="color: #fff;">حي الغدير</td>
+				<td style="color: #fff;">07810136646</td>
+				<td style="color: #fff;">18,000</td>
+                <td style="color: #fff;">2,000</td>
+                <td style="color: #fff;">16,000</td>
+				<td style="color: #fff;">hsyn18768</td>
+                <td style="color: #fff;">267083</td>
+                <td style="color: #fff;">07711447703</td> 
+				<td style="color: #fff;">تم محاسبة المندوب</td>
+				<td style="color: #fff;"></td>
+				<td style="color: #fff;"></td>
+				<td style="color: #fff;">مرجوحه ستاند بيجي</td>
+                <td style="color: #fff;">1</td>
+				<td style="color: #fff;">2/فحص بوجود المندوب/غير مسؤلين عن اي خطأ بعد استلام الطلب</td>
+                <td style="color: #fff;">2025/09/28</td>
+				<td style="color: #fff;">2025/09/30</td>
+                <td style="color: #fff;">سبونجي</td>
+                <td style="color: #fff;">علي اسعد</td>
+				<td style="color: #fff;">2025/09/29 05:59:24 PM</td>
+				   
+
+                   
+                   
+                </tr>
+                               <tr style="background-color:  #030322;white-space: pre;" id="267120">
+                   
+				<td><div class="dropdown">
+  <button class="btn btn-primary dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+    الإجراءات
+  </button>
+  <div class="dropdown-menu" aria-labelledby="dropdownMenuButton" style="text-align: right;padding: 5px 11px;">
+  <a target="_blank" href="show_wasl.php?wasl_id=267120" class="btn btn-primary">عرض</a>
+  
+        <a target="_blank" href="add_newwasl.php?wasl_id=267120" class="btn btn-primary">تعديل</a>
+
+	                    										<a target="_blank"  class="btn btn-default removeKashfMandob">ارجاع حساب المندوب</a>
+															<a target="_blank"  class="btn btn-default removeRoww">حذف</a>
+	 </div>
+</div></td>
+				<td style="color: #fff;">2</td>
+				<td style="color: #fff;">1016360</td>
+				<td style="color: #fff;">روزا ستور</td>
+				<td style="color: #fff;">علي اسعد</td>
+				<td style="color: #fff;">كربلاء</td>
+				<td style="color: #fff;"></td>
+				<td style="color: #fff;">07732782721</td>
+				<td style="color: #fff;">115,000</td>
+                <td style="color: #fff;">2,000</td>
+                <td style="color: #fff;">113,000</td>
+				<td style="color: #fff;"></td>
+                <td style="color: #fff;">267120</td>
+                <td style="color: #fff;">07830060772</td> 
+				<td style="color: #fff;">تم محاسبة المندوب</td>
+				<td style="color: #fff;"></td>
+				<td style="color: #fff;"></td>
+				<td style="color: #fff;"></td>
+                <td style="color: #fff;"></td>
+				<td style="color: #fff;"></td>
+                <td style="color: #fff;">2025/09/28</td>
+				<td style="color: #fff;">2025/09/30</td>
+                <td style="color: #fff;">امير ميثم </td>
+                <td style="color: #fff;">علي اسعد</td>
+				<td style="color: #fff;">2025/09/29 09:33:29 PM</td>
+				   
+
+                   
+                   
+                </tr>
+                               <tr style="background-color:  #030322;white-space: pre;" id="267193">
+                   
+				<td><div class="dropdown">
+  <button class="btn btn-primary dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+    الإجراءات
+  </button>
+  <div class="dropdown-menu" aria-labelledby="dropdownMenuButton" style="text-align: right;padding: 5px 11px;">
+  <a target="_blank" href="show_wasl.php?wasl_id=267193" class="btn btn-primary">عرض</a>
+  
+        <a target="_blank" href="add_newwasl.php?wasl_id=267193" class="btn btn-primary">تعديل</a>
+
+	                    										<a target="_blank"  class="btn btn-default removeKashfMandob">ارجاع حساب المندوب</a>
+															<a target="_blank"  class="btn btn-default removeRoww">حذف</a>
+	 </div>
+</div></td>
+				<td style="color: #fff;">3</td>
+				<td style="color: #fff;">1020059</td>
+				<td style="color: #fff;">فاطمه للعبي </td>
+				<td style="color: #fff;">علي اسعد</td>
+				<td style="color: #fff;">كربلاء</td>
+				<td style="color: #fff;"></td>
+				<td style="color: #fff;">07702733106</td>
+				<td style="color: #fff;">70,000</td>
+                <td style="color: #fff;">2,000</td>
+                <td style="color: #fff;">68,000</td>
+				<td style="color: #fff;"></td>
+                <td style="color: #fff;">267193</td>
+                <td style="color: #fff;">07712720340</td> 
+				<td style="color: #fff;">تم محاسبة المندوب</td>
+				<td style="color: #fff;"></td>
+				<td style="color: #fff;"></td>
+				<td style="color: #fff;"></td>
+                <td style="color: #fff;"></td>
+				<td style="color: #fff;"></td>
+                <td style="color: #fff;">2025/09/29</td>
+				<td style="color: #fff;">2025/09/30</td>
+                <td style="color: #fff;">امير ميثم </td>
+                <td style="color: #fff;">علي اسعد</td>
+				<td style="color: #fff;">2025/09/29 10:10:19 PM</td>
+				   
+
+                   
+                   
+                </tr>
+                               <tr style="background-color:  #030322;white-space: pre;" id="267320">
+                   
+				<td><div class="dropdown">
+  <button class="btn btn-primary dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+    الإجراءات
+  </button>
+  <div class="dropdown-menu" aria-labelledby="dropdownMenuButton" style="text-align: right;padding: 5px 11px;">
+  <a target="_blank" href="show_wasl.php?wasl_id=267320" class="btn btn-primary">عرض</a>
+  
+        <a target="_blank" href="add_newwasl.php?wasl_id=267320" class="btn btn-primary">تعديل</a>
+
+	                    										<a target="_blank"  class="btn btn-default removeKashfMandob">ارجاع حساب المندوب</a>
+															<a target="_blank"  class="btn btn-default removeRoww">حذف</a>
+	 </div>
+</div></td>
+				<td style="color: #fff;">4</td>
+				<td style="color: #fff;">83002</td>
+				<td style="color: #fff;">مصطفى شريف </td>
+				<td style="color: #fff;">علي اسعد</td>
+				<td style="color: #fff;">كربلاء</td>
+				<td style="color: #fff;">العنوان الحر. قرب مدرسه علي وردي</td>
+				<td style="color: #fff;">07800210427</td>
+				<td style="color: #fff;">18,000</td>
+                <td style="color: #fff;">2,000</td>
+                <td style="color: #fff;">16,000</td>
+				<td style="color: #fff;">انستا</td>
+                <td style="color: #fff;">267320</td>
+                <td style="color: #fff;">07726484636</td> 
+				<td style="color: #fff;">تم محاسبة المندوب</td>
+				<td style="color: #fff;"></td>
+				<td style="color: #fff;"></td>
+				<td style="color: #fff;">3</td>
+                <td style="color: #fff;"></td>
+				<td style="color: #fff;"></td>
+                <td style="color: #fff;">2025/09/29</td>
+				<td style="color: #fff;">2025/09/30</td>
+                <td style="color: #fff;">حسنين المدير </td>
+                <td style="color: #fff;">علي اسعد</td>
+				<td style="color: #fff;">2025/09/29 07:01:40 PM</td>
+				   
+
+                   
+                   
+                </tr>
+                               <tr style="background-color:  #030322;white-space: pre;" id="267343">
+                   
+				<td><div class="dropdown">
+  <button class="btn btn-primary dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+    الإجراءات
+  </button>
+  <div class="dropdown-menu" aria-labelledby="dropdownMenuButton" style="text-align: right;padding: 5px 11px;">
+  <a target="_blank" href="show_wasl.php?wasl_id=267343" class="btn btn-primary">عرض</a>
+  
+        <a target="_blank" href="add_newwasl.php?wasl_id=267343" class="btn btn-primary">تعديل</a>
+
+	                    										<a target="_blank"  class="btn btn-default removeKashfMandob">ارجاع حساب المندوب</a>
+															<a target="_blank"  class="btn btn-default removeRoww">حذف</a>
+	 </div>
+</div></td>
+				<td style="color: #fff;">5</td>
+				<td style="color: #fff;">82948</td>
+				<td style="color: #fff;">مصطفى شريف </td>
+				<td style="color: #fff;">علي اسعد</td>
+				<td style="color: #fff;">كربلاء</td>
+				<td style="color: #fff;">كربلاء حي العامل</td>
+				<td style="color: #fff;">07746919439</td>
+				<td style="color: #fff;">18,000</td>
+                <td style="color: #fff;">2,000</td>
+                <td style="color: #fff;">16,000</td>
+				<td style="color: #fff;">انستا</td>
+                <td style="color: #fff;">267343</td>
+                <td style="color: #fff;">07726484636</td> 
+				<td style="color: #fff;">تم محاسبة المندوب</td>
+				<td style="color: #fff;"></td>
+				<td style="color: #fff;"></td>
+				<td style="color: #fff;">1</td>
+                <td style="color: #fff;"></td>
+				<td style="color: #fff;"></td>
+                <td style="color: #fff;">2025/09/29</td>
+				<td style="color: #fff;">2025/09/30</td>
+                <td style="color: #fff;">حسنين المدير </td>
+                <td style="color: #fff;">علي اسعد</td>
+				<td style="color: #fff;">2025/09/29 09:47:00 PM</td>
+				   
+
+                   
+                   
+                </tr>
+                               <tr style="background-color:  #030322;white-space: pre;" id="267612">
+                   
+				<td><div class="dropdown">
+  <button class="btn btn-primary dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+    الإجراءات
+  </button>
+  <div class="dropdown-menu" aria-labelledby="dropdownMenuButton" style="text-align: right;padding: 5px 11px;">
+  <a target="_blank" href="show_wasl.php?wasl_id=267612" class="btn btn-primary">عرض</a>
+  
+        <a target="_blank" href="add_newwasl.php?wasl_id=267612" class="btn btn-primary">تعديل</a>
+
+	                    										<a target="_blank"  class="btn btn-default removeKashfMandob">ارجاع حساب المندوب</a>
+															<a target="_blank"  class="btn btn-default removeRoww">حذف</a>
+	 </div>
+</div></td>
+				<td style="color: #fff;">6</td>
+				<td style="color: #fff;">82842</td>
+				<td style="color: #fff;">عباس شريف </td>
+				<td style="color: #fff;">علي اسعد</td>
+				<td style="color: #fff;">كربلاء</td>
+				<td style="color: #fff;">كربلاء المقدسة-حي الغدير شارع 60</td>
+				<td style="color: #fff;">07821812174 - 07821812174</td>
+				<td style="color: #fff;">18,000</td>
+                <td style="color: #fff;">2,000</td>
+                <td style="color: #fff;">16,000</td>
+				<td style="color: #fff;">لوز</td>
+                <td style="color: #fff;">267612</td>
+                <td style="color: #fff;">07814798075</td> 
+				<td style="color: #fff;">تم محاسبة المندوب</td>
+				<td style="color: #fff;"></td>
+				<td style="color: #fff;"></td>
+				<td style="color: #fff;">1</td>
+                <td style="color: #fff;"></td>
+				<td style="color: #fff;"></td>
+                <td style="color: #fff;">2025/09/29</td>
+				<td style="color: #fff;">2025/09/30</td>
+                <td style="color: #fff;">حسنين المدير </td>
+                <td style="color: #fff;">علي اسعد</td>
+				<td style="color: #fff;">2025/09/29 05:50:26 PM</td>
+				   
+
+                   
+                   
+                </tr>
+                               <tr style="background-color:  #030322;white-space: pre;" id="267711">
+                   
+				<td><div class="dropdown">
+  <button class="btn btn-primary dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+    الإجراءات
+  </button>
+  <div class="dropdown-menu" aria-labelledby="dropdownMenuButton" style="text-align: right;padding: 5px 11px;">
+  <a target="_blank" href="show_wasl.php?wasl_id=267711" class="btn btn-primary">عرض</a>
+  
+        <a target="_blank" href="add_newwasl.php?wasl_id=267711" class="btn btn-primary">تعديل</a>
+
+	                    										<a target="_blank"  class="btn btn-default removeKashfMandob">ارجاع حساب المندوب</a>
+															<a target="_blank"  class="btn btn-default removeRoww">حذف</a>
+	 </div>
+</div></td>
+				<td style="color: #fff;">7</td>
+				<td style="color: #fff;">82626</td>
+				<td style="color: #fff;">عباس شريف </td>
+				<td style="color: #fff;">علي اسعد</td>
+				<td style="color: #fff;">كربلاء</td>
+				<td style="color: #fff;">حي الغدير  يم طاقه مال الكهرباء</td>
+				<td style="color: #fff;">07822973366</td>
+				<td style="color: #fff;">18,000</td>
+                <td style="color: #fff;">2,000</td>
+                <td style="color: #fff;">16,000</td>
+				<td style="color: #fff;">العاب لانا</td>
+                <td style="color: #fff;">267711</td>
+                <td style="color: #fff;">07814798075</td> 
+				<td style="color: #fff;">تم محاسبة المندوب</td>
+				<td style="color: #fff;"></td>
+				<td style="color: #fff;"></td>
+				<td style="color: #fff;">1</td>
+                <td style="color: #fff;"></td>
+				<td style="color: #fff;"></td>
+                <td style="color: #fff;">2025/09/29</td>
+				<td style="color: #fff;">2025/09/30</td>
+                <td style="color: #fff;">حسنين المدير </td>
+                <td style="color: #fff;">علي اسعد</td>
+				<td style="color: #fff;">2025/09/29 06:24:34 PM</td>
+				   
+
+                   
+                   
+                </tr>
+                               <tr style="background-color:  #030322;white-space: pre;" id="267725">
+                   
+				<td><div class="dropdown">
+  <button class="btn btn-primary dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+    الإجراءات
+  </button>
+  <div class="dropdown-menu" aria-labelledby="dropdownMenuButton" style="text-align: right;padding: 5px 11px;">
+  <a target="_blank" href="show_wasl.php?wasl_id=267725" class="btn btn-primary">عرض</a>
+  
+        <a target="_blank" href="add_newwasl.php?wasl_id=267725" class="btn btn-primary">تعديل</a>
+
+	                    										<a target="_blank"  class="btn btn-default removeKashfMandob">ارجاع حساب المندوب</a>
+															<a target="_blank"  class="btn btn-default removeRoww">حذف</a>
+	 </div>
+</div></td>
+				<td style="color: #fff;">8</td>
+				<td style="color: #fff;">82589</td>
+				<td style="color: #fff;">عباس شريف </td>
+				<td style="color: #fff;">علي اسعد</td>
+				<td style="color: #fff;">كربلاء</td>
+				<td style="color: #fff;">كربلاء حي الغدير يم اساله لمي</td>
+				<td style="color: #fff;">07762937085 - 07762937085</td>
+				<td style="color: #fff;">18,000</td>
+                <td style="color: #fff;">2,000</td>
+                <td style="color: #fff;">16,000</td>
+				<td style="color: #fff;">لوز</td>
+                <td style="color: #fff;">267725</td>
+                <td style="color: #fff;">07814798075</td> 
+				<td style="color: #fff;">تم محاسبة المندوب</td>
+				<td style="color: #fff;"></td>
+				<td style="color: #fff;"></td>
+				<td style="color: #fff;">1</td>
+                <td style="color: #fff;"></td>
+				<td style="color: #fff;"></td>
+                <td style="color: #fff;">2025/09/29</td>
+				<td style="color: #fff;">2025/09/30</td>
+                <td style="color: #fff;">حسنين المدير </td>
+                <td style="color: #fff;">علي اسعد</td>
+				<td style="color: #fff;">2025/09/29 06:13:17 PM</td>
+				   
+
+                   
+                   
+                </tr>
+                               <tr style="background-color:  #030322;white-space: pre;" id="267764">
+                   
+				<td><div class="dropdown">
+  <button class="btn btn-primary dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+    الإجراءات
+  </button>
+  <div class="dropdown-menu" aria-labelledby="dropdownMenuButton" style="text-align: right;padding: 5px 11px;">
+  <a target="_blank" href="show_wasl.php?wasl_id=267764" class="btn btn-primary">عرض</a>
+  
+        <a target="_blank" href="add_newwasl.php?wasl_id=267764" class="btn btn-primary">تعديل</a>
+
+	                    										<a target="_blank"  class="btn btn-default removeKashfMandob">ارجاع حساب المندوب</a>
+															<a target="_blank"  class="btn btn-default removeRoww">حذف</a>
+	 </div>
+</div></td>
+				<td style="color: #fff;">9</td>
+				<td style="color: #fff;">82534</td>
+				<td style="color: #fff;">عباس شريف </td>
+				<td style="color: #fff;">علي اسعد</td>
+				<td style="color: #fff;">كربلاء</td>
+				<td style="color: #fff;">كربلاء حي المهندسين قرب جامع الحسن العسكري‏</td>
+				<td style="color: #fff;">07711159832 - 07711159832</td>
+				<td style="color: #fff;">18,000</td>
+                <td style="color: #fff;">2,000</td>
+                <td style="color: #fff;">16,000</td>
+				<td style="color: #fff;">لوز</td>
+                <td style="color: #fff;">267764</td>
+                <td style="color: #fff;">07814798075</td> 
+				<td style="color: #fff;">تم محاسبة المندوب</td>
+				<td style="color: #fff;"></td>
+				<td style="color: #fff;"></td>
+				<td style="color: #fff;">1</td>
+                <td style="color: #fff;"></td>
+				<td style="color: #fff;"></td>
+                <td style="color: #fff;">2025/09/29</td>
+				<td style="color: #fff;">2025/09/30</td>
+                <td style="color: #fff;">حسنين المدير </td>
+                <td style="color: #fff;">علي اسعد</td>
+				<td style="color: #fff;">2025/09/29 07:00:00 PM</td>
+				   
+
+                   
+                   
+                </tr>
+                             </tbody>
+			  <tfoot>
+            <tr>
+                <th >الاجراءات</th>
+				  <th>#</th>
+				  <th >رقم الوصل</th>
+				  <th >اسم العميل</th>
+				  <th >اسم المندوب</th>
+				  <th >المحافظة</th>
+                  <th >المنطقة</th>
+				  <th >هاتف الزبون</th>	
+				  <th >المبلغ الكلي</th>						 					 
+                  <th >اجرة التوصيل</th>						 					 
+                  <th >المبلغ الصافي</th>	
+				  <th >اسم الزبون</th>
+                  <th >رقم الطلب</th>
+                  <th >هاتف العميل</th>		
+                  <th >الحالة</th>
+				  <th >نوع الحالة</th>
+				  <th >تنزيل</th>
+                  <th >نوع البضاعة</th>						 
+                  <th >عدد القطع</th>					  			 					 
+                  <th >الملاحظات</th>						 
+                  <th >تاريخ الاضافة</th>
+				  					 					 
+                  <th >تاريخ الطباعة</th>						 					 
+                  <th >بواسطة</th>						 						 
+                  <th >اخر تعديل</th>						 						 
+                  <th >تاريخ اخر تعديل</th>
+            </tr>
+        </tfoot>
+            </table>
+          </div>
+
+          <div class="clearfix"></div>
+        </div>
+		
+		
+		
+				
+		
+		
+		
+		
+      </div>
+    </div>     
+ 
+
+<script>
+$(document).ready(function() {
+	
+$('#Qabth_Form').on('submit', function(e){
+      document.getElementById("Qabth_Form").submit();
+	  $('#QabthSubmit').prop("disabled", "true");
+   });
+
+
+
+    // Setup - add a text input to each footer cell
+    $('#datatable1 thead tr').clone(true).appendTo( '#datatable1 thead' );
+    $('#datatable1 thead tr:eq(1) th').each( function (i) {
+		 if($(this).index() !=0) {
+			 
+        var title = $(this).text();
+        $(this).html( '<input type="text" placeholder="'+title+'" />' );
+ 
+        $( 'input', this ).on( 'keyup change', function () {
+            if ( table.column(i).search() !== this.value ) {
+                table
+                    .column(i)
+                    .search( this.value )
+                    .draw();
+            }
+        } );
+	}
+    } );
+ 
+    var table = $('#datatable1').DataTable( {
+        orderCellsTop: true,
+		order: [[ 1, "asc" ]],
+		scrollX: true,        
+		language: {
+                "sEmptyTable":     "ليست هناك بيانات متاحة في الجدول",
+    "sLoadingRecords": "جارٍ التحميل...",
+    "sProcessing":   "جارٍ التحميل...",
+    "sLengthMenu":   "أظهر _MENU_ مدخلات",
+    "sZeroRecords":  "لم يعثر على أية سجلات",
+    "sInfo":         "إظهار _START_ إلى _END_ من أصل _TOTAL_ مدخل",
+    "sInfoEmpty":    "يعرض 0 إلى 0 من أصل 0 سجل",
+    "sInfoFiltered": "(منتقاة من مجموع _MAX_ مُدخل)",
+    "sInfoPostFix":  "",
+    "sSearch":       "بحث:",
+    "sUrl":          "",
+    "oPaginate": {
+        "sFirst":    "الأول",
+        "sPrevious": "السابق",
+        "sNext":     "التالي",
+        "sLast":     "الأخير"
+    },
+    "oAria": {
+        "sSortAscending":  ": تفعيل لترتيب العمود تصاعدياً",
+        "sSortDescending": ": تفعيل لترتيب العمود تنازلياً"
+    }
+        },
+		dom: 'lBfrtip',
+		buttons: [ {
+            extend: 'excelHtml5',
+            autoFilter: false,
+            sheetName: 'Exported data'
+        } ]
+    } );
+	
+	
+	
+	
+	// Setup - datatableprofit
+    $('#datatableprofit thead tr').clone(true).appendTo( '#datatableprofit thead' );
+    $('#datatableprofit thead tr:eq(1) th').each( function (i) {
+		 
+		if($(this).index() !=0) {	 
+        var title = $(this).text();
+        $(this).html( '<input type="text" placeholder="'+title+'" />' );
+ 
+        $( 'input', this ).on( 'keyup change', function () {
+            if ( table2.column(i).search() !== this.value ) {
+                table2
+                    .column(i)
+                    .search( this.value )
+                    .draw();
+            }
+        } );
+		
+		}
+	
+    } );
+ 
+    var table2 = $('#datatableprofit').DataTable( {
+        orderCellsTop: true,
+		order: [[ 1, "asc" ]],
+		scrollX: true,        
+		language: {
+                "sEmptyTable":     "ليست هناك بيانات متاحة في الجدول",
+    "sLoadingRecords": "جارٍ التحميل...",
+    "sProcessing":   "جارٍ التحميل...",
+    "sLengthMenu":   "أظهر _MENU_ مدخلات",
+    "sZeroRecords":  "لم يعثر على أية سجلات",
+    "sInfo":         "إظهار _START_ إلى _END_ من أصل _TOTAL_ مدخل",
+    "sInfoEmpty":    "يعرض 0 إلى 0 من أصل 0 سجل",
+    "sInfoFiltered": "(منتقاة من مجموع _MAX_ مُدخل)",
+    "sInfoPostFix":  "",
+    "sSearch":       "بحث:",
+    "sUrl":          "",
+    "oPaginate": {
+        "sFirst":    "الأول",
+        "sPrevious": "السابق",
+        "sNext":     "التالي",
+        "sLast":     "الأخير"
+    },
+    "oAria": {
+        "sSortAscending":  ": تفعيل لترتيب العمود تصاعدياً",
+        "sSortDescending": ": تفعيل لترتيب العمود تنازلياً"
+    }
+        },
+		dom: 'lBfrtip',
+		buttons: [ {
+            extend: 'excelHtml5',
+            autoFilter: false,
+            sheetName: 'Exported data'
+        } ]
+    } );
+	
+	
+	
+} );
+
+$(".removeRoww").click(function(){
+	return confirm('هل انت متأكد من الحذف ؟')
+	? deleteRoww(this)
+	:'';
+    
+    
+});
+
+function deleteRoww(_this) {
+	var idwasl = $(_this).closest("tr").attr("id"); 
+	
+	$.getJSON( "manage_newwasl.php?wasl_id="+ idwasl , function( data ) {
+
+	});
+
+	$(_this).closest("tr").remove();
+	
+}
+
+$(".removeKashfClient").click(function(){
+	return confirm('حذف الطلب من كشف العميل ؟')
+	? removeKashfClient2(this)
+	:'';
+    
+    
+});
+
+function removeKashfClient2(_this) {
+	var idwasl = $(_this).closest("tr").attr("id"); 
+	
+	$.getJSON( "removeKashfClient.php?wasl_id="+ idwasl ).done(function(result) {
+				if(result == 0) {
+					alert('لم يتم الحفظ');
+				}else if(result == 1){
+					 alert('تم الحفظ');
+				} else {
+					alert('لم يتم الحفظ');
+				}  
+			});
+	
+}
+
+$(".removeKashfMandob").click(function(){
+	return confirm('حذف الطلب من كشف المندوب ؟')
+	? removeKashfMandob2(this)
+	:'';
+    
+    
+});
+
+function removeKashfMandob2(_this) {
+	var idwasl = $(_this).closest("tr").attr("id"); 
+	
+	$.getJSON( "removeKashfMandob.php?wasl_id="+ idwasl ).done(function(result) {
+				if(result == 0) {
+					alert('لم يتم الحفظ');
+				}else if(result == 1){
+					 alert('تم الحفظ');
+				} else {
+					alert('لم يتم الحفظ');
+				}  
+			});
+	
+}
+
+$(".iadaaIrsal").click(function(){
+	return confirm('اعادة ارسال الطلب ؟')
+	? iadaaIrsal2(this)
+	:'';
+    
+    
+});
+
+function iadaaIrsal2(_this) {
+	var idwasl = $(_this).closest("tr").attr("id"); 
+	
+	$.getJSON( "iadaaIrsal.php?wasl_id="+ idwasl ).done(function(result) {
+				if(result == 0) {
+					alert('لم يتم الحفظ');
+				}else if(result == 1){
+					 alert('تم الحفظ');
+				} else {
+					alert('لم يتم الحفظ');
+				}  
+			});
+	
+}
+
+function printRed(selectObject) {
+	
+	$(selectObject).css('background-color', '#8c7a7a !important');
+	var stander_price = $(selectObject).attr("total-price");
+
+	var qabthmodal = document.getElementById("qabthModal");
+	qabthmodal.style.display = "block";
+	document.getElementById('modalQabth_total').value =price_converter(stander_price);
+	document.getElementById('modalQabth_qabth').value =price_converter(stander_price);
+
+}
+
+$("#modalQabth_qabth").on( "keyup", function( event ) {
+    var $this = $( this );
+	var input = $this.val();
+	var input = input.replace(/[\,\s\._]+/g, "");
+	input = input ? parseInt( input, 10 ) : 0;
+	$this.val( function() {
+		if(isNaN(input)){return "0";} else {
+		return ( input === 0 ) ? "0" : input.toLocaleString( "en-US" );}
+	} );
+ 
+	} );
+
+function price_converter(price) {
+	var input = price;
+	var input = input.replace(/[\,\s\._]+/g, "");
+	input = input ? parseInt( input, 10 ) : 0;
+	if(isNaN(input)){return "0";} else {
+		return ( input === 0 ) ? "0" : input.toLocaleString( "en-US" );}
+ 
+	}
+
+</script>
+
+<footer class="app-footer">
+      <div class="row">
+        <div class="col-xs-12">
+          <div class="footer-copyright">الباخرة للتوصيل السريع  2025 <a target="_blank" href="https://www.iraqtechno.com/">نظام زيطة لإدارة شركات التوصيل © تطوير شركة عراق تكنو.</a></div>
+        </div>
+      </div>
+    </footer>
+  </div>
+</div>
+<script type="text/javascript" src="assets/js/vendor.js"></script> 
+<script type="text/javascript" src="DataTables/dataTables.buttons.min.js"></script>
+<script type="text/javascript" src="DataTables/jszip.min.js"></script>
+<script type="text/javascript" src="DataTables/buttons.html5.min.js"></script>
+<script type="text/javascript" src="Wickedpicker/dist/wickedpicker.min.js"></script>
+<script type="text/javascript" src="assets/js/app.js"></script>
+
+<link rel="stylesheet" href="assets/css/jquery-ui.css">
+<script src="assets/js/jquery-ui.js"></script>
+<script>
+  $( function() {
+    $( ".datepicker" ).datepicker();
+  } );
+  </script>
+</body>
+</html>                  

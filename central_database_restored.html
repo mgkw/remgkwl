@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تم إرجاع النظام للقاعدة المركزية</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .card-success {
+            border-left: 5px solid #28a745;
+        }
+        .status-badge {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: #28a745;
+            color: white;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body class="gradient-bg min-vh-100">
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                
+                <!-- Header -->
+                <div class="text-center mb-5">
+                    <div class="position-relative d-inline-block">
+                        <h1 class="text-white mb-3">
+                            <i class="bi bi-cloud-check-fill me-2"></i>
+                            تم الإرجاع للقاعدة المركزية
+                        </h1>
+                        <div class="status-badge">
+                            <i class="bi bi-check"></i>
+                        </div>
+                    </div>
+                    <p class="text-white-50">النظام متصل الآن بقاعدة البيانات المركزية PostgreSQL</p>
+                </div>
+
+                <!-- Success Card -->
+                <div class="card card-success shadow-lg mb-4">
+                    <div class="card-header bg-success text-white">
+                        <h4 class="mb-0">
+                            <i class="bi bi-check-circle-fill me-2"></i>
+                            تم بنجاح!
+                        </h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h6 class="fw-bold text-success mb-3">✅ التغييرات المطبقة:</h6>
+                                <ul class="list-unstyled">
+                                    <li class="mb-2">
+                                        <i class="bi bi-database-fill-check text-success me-2"></i>
+                                        تم إرجاع إعدادات قاعدة البيانات للخادم المركزي
+                                    </li>
+                                    <li class="mb-2">
+                                        <i class="bi bi-table text-success me-2"></i>
+                                        تم تحديث أسماء الجداول للتوافق مع PostgreSQL
+                                    </li>
+                                    <li class="mb-2">
+                                        <i class="bi bi-gear-fill text-success me-2"></i>
+                                        تم تحديث جميع الاستعلامات في لوحة الإدارة
+                                    </li>
+                                    <li class="mb-2">
+                                        <i class="bi bi-shield-check text-success me-2"></i>
+                                        تم التحقق من وجود مستخدم Owner
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h6 class="fw-bold text-primary mb-3">📊 إحصائيات القاعدة المركزية:</h6>
+                                <div class="row text-center">
+                                    <div class="col-4">
+                                        <div class="p-2 bg-light rounded">
+                                            <h3 class="text-primary mb-0">9</h3>
+                                            <small class="text-muted">مستخدمين</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-4">
+                                        <div class="p-2 bg-light rounded">
+                                            <h3 class="text-success mb-0">693</h3>
+                                            <small class="text-muted">منتجات</small>
+                                        </div>
+                                    </div>
+                                    <div class="col-4">
+                                        <div class="p-2 bg-light rounded">
+                                            <h3 class="text-warning mb-0">7</h3>
+                                            <small class="text-muted">مخازن</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Database Info -->
+                <div class="card shadow mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">
+                            <i class="bi bi-server me-2"></i>
+                            معلومات قاعدة البيانات المركزية
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h6 class="fw-bold mb-3">🔗 تفاصيل الاتصال:</h6>
+                                <ul class="list-unstyled">
+                                    <li><strong>الخادم:</strong> postgresql-202959-0.cloudclusters.net</li>
+                                    <li><strong>المنفذ:</strong> 19988</li>
+                                    <li><strong>قاعدة البيانات:</strong> mgkw</li>
+                                    <li><strong>نوع القاعدة:</strong> PostgreSQL</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h6 class="fw-bold mb-3">📋 الجداول المتاحة:</h6>
+                                <div class="small">
+                                    <span class="badge bg-secondary me-1 mb-1">users</span>
+                                    <span class="badge bg-secondary me-1 mb-1">products</span>
+                                    <span class="badge bg-secondary me-1 mb-1">warehouses</span>
+                                    <span class="badge bg-secondary me-1 mb-1">lists</span>
+                                    <span class="badge bg-secondary me-1 mb-1">transactions</span>
+                                    <span class="badge bg-secondary me-1 mb-1">cashbox</span>
+                                    <span class="badge bg-secondary me-1 mb-1">+13 جدول آخر</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Login Info -->
+                <div class="card shadow mb-4">
+                    <div class="card-header bg-dark text-white">
+                        <h5 class="mb-0">
+                            <i class="bi bi-key-fill me-2"></i>
+                            بيانات الدخول
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="alert alert-info mb-3">
+                            <h6 class="alert-heading">👑 للوصول إلى لوحة الإدارة الكاملة:</h6>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <strong>Username:</strong> <code>owner</code><br>
+                                    <strong>Password:</strong> <code>123456</code>
+                                </div>
+                                <div class="col-md-6">
+                                    <strong>الصلاحيات:</strong> كاملة<br>
+                                    <strong>لوحة الإدارة:</strong> متاحة ✅
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="text-center">
+                            <a href="http://localhost:8080/login.php" class="btn btn-primary btn-lg me-2" target="_blank">
+                                <i class="bi bi-box-arrow-in-right me-2"></i>
+                                تسجيل الدخول
+                            </a>
+                            <a href="http://localhost:8080/admin_panel.php" class="btn btn-success btn-lg" target="_blank">
+                                <i class="bi bi-shield-lock me-2"></i>
+                                لوحة الإدارة
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Features -->
+                <div class="card shadow">
+                    <div class="card-header bg-warning text-dark">
+                        <h5 class="mb-0">
+                            <i class="bi bi-stars me-2"></i>
+                            المميزات المتاحة الآن
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <ul class="list-group list-group-flush">
+                                    <li class="list-group-item">
+                                        <i class="bi bi-people-fill text-primary me-2"></i>
+                                        إدارة المستخدمين والمخازن
+                                    </li>
+                                    <li class="list-group-item">
+                                        <i class="bi bi-box-seam-fill text-success me-2"></i>
+                                        إدارة المنتجات ونسخها
+                                    </li>
+                                    <li class="list-group-item">
+                                        <i class="bi bi-cash-stack text-warning me-2"></i>
+                                        مراقبة الصناديق المالية
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <ul class="list-group list-group-flush">
+                                    <li class="list-group-item">
+                                        <i class="bi bi-list-check text-info me-2"></i>
+                                        مراقبة جميع القوائم
+                                    </li>
+                                    <li class="list-group-item">
+                                        <i class="bi bi-database-fill text-secondary me-2"></i>
+                                        عرض قاعدة البيانات
+                                    </li>
+                                    <li class="list-group-item">
+                                        <i class="bi bi-gear-fill text-dark me-2"></i>
+                                        إعدادات النظام المتقدمة
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

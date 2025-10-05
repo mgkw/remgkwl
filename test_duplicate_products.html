@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار المنتجات المتشابهة</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .result {
+            background: #f8f9fa;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+            border-left: 4px solid #007bff;
+        }
+        .success {
+            border-left-color: #28a745;
+            background: #d4edda;
+        }
+        .error {
+            border-left-color: #dc3545;
+            background: #f8d7da;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>اختبار عرض المنتجات المتشابهة</h1>
+        
+        <div class="test-section">
+            <h3>اختبار API البحث</h3>
+            <input type="text" id="searchInput" placeholder="ابحث عن منتج (مثل: تجريبي)" />
+            <button onclick="testSearch()">اختبار البحث</button>
+            <div id="searchResults"></div>
+        </div>
+        
+        <div class="test-section">
+            <h3>اختبار الاقتراحات</h3>
+            <input type="text" id="suggestionsInput" placeholder="اكتب لرؤية الاقتراحات" list="productSuggestions" />
+            <datalist id="productSuggestions"></datalist>
+            <button onclick="testSuggestions()">اختبار الاقتراحات</button>
+            <div id="suggestionsResults"></div>
+        </div>
+        
+        <div class="test-section">
+            <h3>نتائج الاختبار</h3>
+            <div id="testResults"></div>
+        </div>
+    </div>
+
+    <script>
+        // محاكاة البيانات
+        const testProducts = [
+            { id: 1, name: 'تجريبي', price: 1000, display_name: 'تجريبي (1000 د.ع)' },
+            { id: 2, name: 'تجريبي', price: 1200, display_name: 'تجريبي (1200 د.ع)' },
+            { id: 3, name: 'منتج آخر', price: 500, display_name: 'منتج آخر (500 د.ع)' }
+        ];
+        
+        // دالة اختبار البحث
+        function testSearch() {
+            const searchTerm = document.getElementById('searchInput').value;
+            const resultsDiv = document.getElementById('searchResults');
+            
+            if (!searchTerm) {
+                resultsDiv.innerHTML = '<div class="result error">يرجى إدخال مصطلح البحث</div>';
+                return;
+            }
+            
+            const filteredProducts = testProducts.filter(product => 
+                product.name.toLowerCase().includes(searchTerm.toLowerCase())
+            );
+            
+            let html = '<h4>نتائج البحث:</h4>';
+            if (filteredProducts.length > 0) {
+                filteredProducts.forEach(product => {
+                    html += `<div class="result success">
+                        <strong>${product.display_name}</strong><br>
+                        معرف المنتج: ${product.id}<br>
+                        السعر: ${product.price} د.ع
+                    </div>`;
+                });
+            } else {
+                html += '<div class="result error">لم يتم العثور على نتائج</div>';
+            }
+            
+            resultsDiv.innerHTML = html;
+            
+            // اختبار النتائج
+            testResults(filteredProducts.length, searchTerm);
+        }
+        
+        // دالة اختبار الاقتراحات
+        function testSuggestions() {
+            const suggestionsDiv = document.getElementById('suggestionsResults');
+            const datalist = document.getElementById('productSuggestions');
+            
+            // محاكاة دالة updateProductSuggestions
+            datalist.innerHTML = '';
+            
+            testProducts.forEach(product => {
+                const option = document.createElement('option');
+                option.value = product.display_name;
+                option.dataset.productName = product.name;
+                option.dataset.productId = product.id;
+                option.dataset.productPrice = product.price;
+                datalist.appendChild(option);
+            });
+            
+            let html = '<h4>الاقتراحات المتاحة:</h4>';
+            testProducts.forEach(product => {
+                html += `<div class="result success">
+                    <strong>${product.display_name}</strong><br>
+                    معرف المنتج: ${product.id}<br>
+                    السعر: ${product.price} د.ع
+                </div>`;
+            });
+            
+            suggestionsDiv.innerHTML = html;
+            
+            // اختبار النتائج
+            testResults(testProducts.length, 'الاقتراحات');
+        }
+        
+        // دالة اختبار النتائج
+        function testResults(count, testType) {
+            const testResultsDiv = document.getElementById('testResults');
+            const timestamp = new Date().toLocaleTimeString();
+            
+            let resultClass = 'success';
+            let resultText = `✅ نجح الاختبار - تم العثور على ${count} منتج`;
+            
+            if (count === 0) {
+                resultClass = 'error';
+                resultText = `❌ فشل الاختبار - لم يتم العثور على منتجات`;
+            } else if (count === 1 && testType === 'تجريبي') {
+                resultClass = 'error';
+                resultText = `❌ فشل الاختبار - يجب أن يظهر منتجان لـ "تجريبي"`;
+            }
+            
+            const resultDiv = document.createElement('div');
+            resultDiv.className = `result ${resultClass}`;
+            resultDiv.innerHTML = `
+                <strong>${testType}</strong> - ${timestamp}<br>
+                ${resultText}
+            `;
+            
+            testResultsDiv.appendChild(resultDiv);
+        }
+        
+        // تهيئة الاقتراحات عند تحميل الصفحة
+        window.onload = function() {
+            testSuggestions();
+        };
+    </script>
+</body>
+</html>
